@@ -2,7 +2,7 @@ export default function HowToUse() {
   return (
     <details className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3">
       <summary className="cursor-pointer font-semibold text-sm">
-        How to use (desktop & mobile)
+        How to copy login keys (desktop & mobile)
       </summary>
       <div className="grid gap-4 text-sm text-zinc-600 dark:text-zinc-300 pt-3 pb-1">
         <p>

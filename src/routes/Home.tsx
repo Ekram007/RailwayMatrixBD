@@ -1,5 +1,6 @@
 import LoginComponent from "@/components/home/AuthorizationComponent";
 import HowToUse from "@/components/home/HowToUse";
+import SiteIntro from "@/components/home/SiteIntro";
 import MatrixBox from "@/components/home/MatrixBox";
 import SegmentedRoute from "@/components/home/SegmentedRoute";
 import TicketNotFound from "@/components/home/TicketNotFound";
@@ -21,12 +22,7 @@ export default function Home() {
   return (
     <main className="w-full px-4 py-8 grid gap-6">
       <div className="w-full max-w-xl mx-auto grid gap-6">
-        <header>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Search trains, then check seats slowly between stations.
-          </p>
-        </header>
-
+        <SiteIntro />
         <HowToUse />
         <LoginComponent />
         <TrainForm />
