@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "start": "node server.js",
     "tauri": "tauri"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",
