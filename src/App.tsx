@@ -98,9 +98,9 @@ function App() {
   return (
     <div
       className={clsx(
-        "grid min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors",
+        "grid min-h-screen bg-emerald-50/70 text-zinc-900 dark:bg-[#07110e] dark:text-zinc-100 transition-colors",
         {
-          "pt-11": !isMobileOS,
+          "pt-14": !isMobileOS,
         }
       )}
     >

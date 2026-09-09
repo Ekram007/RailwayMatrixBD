@@ -4,6 +4,7 @@ import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Alert, Button, Input } from "@heroui/react";
 import { readText } from "@tauri-apps/plugin-clipboard-manager";
 import { CheckCircle2, ClipboardPaste, Pencil, Trash2 } from "lucide-react";
+import StepHeader from "@/ui/StepHeader";
 
 export default function AuthorizationComponent() {
   const token = useAuthorizationStore((state) => state.token);
@@ -30,13 +31,13 @@ export default function AuthorizationComponent() {
 
   if (isAuthorized && !isEditing) {
     return (
-      <Card>
-        <CardHeader className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
-            <CheckCircle2 size={18} />
+      <Card className="shadow-sm border-none ring-1 ring-emerald-200 dark:ring-emerald-800 bg-emerald-50 dark:bg-emerald-950/40">
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2 text-emerald-700 dark:text-emerald-300">
+            <CheckCircle2 size={20} className="mt-0.5 shrink-0" />
             <div>
               <p className="font-semibold">Login details saved</p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 font-normal">
+              <p className="text-xs text-emerald-800/70 dark:text-emerald-200/70 font-normal">
                 Only in this browser — other visitors cannot use them
               </p>
             </div>
@@ -66,12 +67,13 @@ export default function AuthorizationComponent() {
   }
 
   return (
-    <Card>
-      <CardHeader className="flex-col items-start gap-1">
-        <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-          Step 1
-        </p>
-        <h2 className="text-lg font-semibold">Login details</h2>
+    <Card className="shadow-sm border-none ring-1 ring-zinc-200 dark:ring-white/10">
+      <CardHeader>
+        <StepHeader
+          step="1"
+          title="Login details"
+          hint="Paste the 3 keys from your railway e-ticket login."
+        />
       </CardHeader>
       <CardBody className="grid gap-3">
         <Input
@@ -128,8 +130,8 @@ export default function AuthorizationComponent() {
         </Alert>
         {!isAuthorized && (
           <Alert color="warning" variant="bordered">
-            Need the 3 keys? Open “How to use” above. Desktop: F12 →
-            Application → Local Storage. Mobile is harder — see that guide.
+            Need the 3 keys? Open “How to copy login keys” above. Desktop:
+            F12 → Application → Local Storage.
           </Alert>
         )}
         <div className="flex gap-2">

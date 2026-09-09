@@ -23,7 +23,6 @@ export default function TrainDetails() {
     <section className="grid gap-3">
       <TrainInformation />
       <Button
-        color={showRouteInformation ? "default" : "primary"}
         variant="flat"
         className="w-fit justify-self-center"
         onPress={() => setShowRouteInformation(!showRouteInformation)}

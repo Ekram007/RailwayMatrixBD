@@ -1,5 +1,4 @@
 import { useTrainStore } from "@/store/trainStore";
-import { Alert } from "@heroui/alert";
 import { Card, CardBody, CardFooter, CardHeader } from "@heroui/card";
 import { isEmpty } from "lodash";
 import { useEffect } from "react";
@@ -15,70 +14,59 @@ export default function TrainInformation() {
     }
   }, [trainInformaton]);
 
+  if (!trainInformaton) return null;
+
   return (
-    <div className="w-60 sm:w-96   grid justify-items-center items-center content-center justify-self-center ">
-      <Card className="w-full sm:w-96">
-        <CardHeader>{trainInformaton?.train_name}</CardHeader>
+    <Card className="w-full shadow-sm border-none ring-1 ring-zinc-200 dark:ring-white/10">
+      <CardHeader className="font-semibold">{trainInformaton.train_name}</CardHeader>
 
-        {(!isEmpty(trainInformaton!.days) || !isEmpty(offDays)) && (
-          <CardBody>
-            {!isEmpty(trainInformaton!.days) && (
-              <div>
-                <Alert
-                  color="success"
-                  className="mt-2 mb-2"
-                >
-                  On Day{" "}
-                </Alert>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {trainInformaton!.days.map((day, index) => (
-                    <span
-                      key={index}
-                      className="text-center font-medium  p-2 border rounded dark:border-zinc-600"
-                    >
-                      {day}
-                    </span>
-                  ))}
-                </div>
+      {(!isEmpty(trainInformaton.days) || !isEmpty(offDays)) && (
+        <CardBody className="grid gap-4">
+          {!isEmpty(trainInformaton.days) && (
+            <div className="grid gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                On days
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {trainInformaton.days.map((day, index) => (
+                  <span
+                    key={index}
+                    className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 px-3 py-1 text-sm font-medium"
+                  >
+                    {day}
+                  </span>
+                ))}
               </div>
-            )}
+            </div>
+          )}
 
-            {isEmpty(offDays) && (
-              <Alert
-                color="success"
-                className="mt-2 mb-2"
-              >
-                No off day is found
-              </Alert>
-            )}
-
-            {!isEmpty(offDays) && (
-              <div>
-                <Alert
-                  color="danger"
-                  className="mt-2 mb-2"
-                >
-                  Off Day{" "}
-                </Alert>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {offDays.map((day, index) => (
-                    <span
-                      key={index}
-                      className="text-center font-medium  p-2 border rounded dark:border-zinc-600"
-                    >
-                      {day}
-                    </span>
-                  ))}
-                </div>
+          {isEmpty(offDays) ? (
+            <p className="text-sm text-emerald-700 dark:text-emerald-300">
+              No off day found
+            </p>
+          ) : (
+            <div className="grid gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                Off day
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {offDays.map((day, index) => (
+                  <span
+                    key={index}
+                    className="rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 px-3 py-1 text-sm font-medium"
+                  >
+                    {day}
+                  </span>
+                ))}
               </div>
-            )}
-          </CardBody>
-        )}
+            </div>
+          )}
+        </CardBody>
+      )}
 
-        <CardFooter>
-          Total Duration : {trainInformaton?.total_duration} hours
-        </CardFooter>
-      </Card>
-    </div>
+      <CardFooter className="text-sm text-zinc-500 dark:text-zinc-400">
+        Total duration: {trainInformaton.total_duration} hours
+      </CardFooter>
+    </Card>
   );
 }

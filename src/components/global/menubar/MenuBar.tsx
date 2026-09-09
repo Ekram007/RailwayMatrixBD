@@ -2,6 +2,7 @@ import { Maximize2, Minus, X } from "lucide-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useState } from "react";
 import ThemeToggleButton from "@/ui/ThemeToggleButton";
+import BrandMark from "@/ui/BrandMark";
 import { isTauriRuntime } from "@/utils/http";
 
 export default function MenuBar() {
@@ -49,7 +50,7 @@ export default function MenuBar() {
   };
 
   return (
-    <header className="menu-bar fixed z-50 top-0 left-0 w-full h-11 px-3 flex items-center justify-between bg-zinc-900 text-white">
+    <header className="menu-bar fixed z-50 top-0 left-0 w-full h-14 px-4 flex items-center justify-between bg-emerald-950/90 text-white backdrop-blur border-b border-white/5">
       <div className="flex items-center gap-3 min-w-0">
         {isTauri && (
           <div className="flex items-center gap-3">
@@ -61,12 +62,11 @@ export default function MenuBar() {
             />
           </div>
         )}
-        <p
-          className={`text-sm font-medium truncate ${isTauri ? "cursor-grab" : ""}`}
+        <BrandMark
+          compact
+          draggable={isTauri}
           onMouseDown={isTauri ? startDraggingWindow : undefined}
-        >
-          Railway Matrix BD
-        </p>
+        />
       </div>
       <ThemeToggleButton />
     </header>

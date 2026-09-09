@@ -46,7 +46,7 @@ export default function MatrixBox() {
             <table className="border-collapse text-xs">
               <thead>
                 <tr>
-                  <th className="sticky top-0 left-0 z-30 min-w-24 bg-zinc-800 text-white p-2 text-left">
+                  <th className="sticky top-0 left-0 z-30 min-w-24 bg-emerald-950 text-white p-2 text-left">
                     <span className="inline-flex items-center gap-1">
                       From <ArrowDown size={12} />
                     </span>
@@ -54,7 +54,7 @@ export default function MatrixBox() {
                   {routeList.map((city, idx) => (
                     <th
                       key={`head-${idx}`}
-                      className="sticky top-0 z-20 min-w-[7.5rem] bg-zinc-700 text-white p-2 font-medium truncate"
+                      className="sticky top-0 z-20 min-w-[7.5rem] bg-emerald-900 text-white p-2 font-medium truncate"
                       title={city}
                     >
                       {city.replace(/_/g, " ")}
@@ -66,7 +66,7 @@ export default function MatrixBox() {
                 {trainData.map((row, i) => (
                   <tr key={i}>
                     <td
-                      className="sticky left-0 z-10 min-w-24 bg-zinc-800 text-white p-2 truncate"
+                      className="sticky left-0 z-10 min-w-24 bg-emerald-950 text-white p-2 truncate"
                       title={routeList[i]}
                     >
                       {routeList[i]}
@@ -105,7 +105,7 @@ export default function MatrixBox() {
                                     href={`https://eticket.railway.gov.bd/booking/train/search?fromcity=${encodeURIComponent(routeList[i])}&tocity=${encodeURIComponent(routeList[j])}&doj=${formattedDate}&class=${encodeURIComponent(item.type)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="mt-1 inline-block px-2 py-0.5 font-semibold text-white bg-blue-600 rounded hover:bg-blue-700"
+                                    className="mt-1 inline-block px-2 py-0.5 font-semibold text-white bg-emerald-600 rounded hover:bg-emerald-700"
                                   >
                                     Buy
                                   </a>

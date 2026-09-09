@@ -10,6 +10,7 @@ import LoaderComponent from "./LoaderComponent";
 import { useJourneyStore } from "@/store/journeyStore";
 import MannualTrainSelection from "./MannualTrainSelection";
 import { useAuthorizationStore } from "@/store/AuthorizationStore";
+import StepHeader from "@/ui/StepHeader";
 
 export default function TrainForm() {
   const userTrainList = useTrainStore((state) => state.userTrainList);
@@ -43,12 +44,13 @@ export default function TrainForm() {
 
   return (
     <div className="grid gap-4">
-      <Card>
-        <CardHeader className="flex-col items-start gap-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-            Step 2
-          </p>
-          <h2 className="text-lg font-semibold">Find trains</h2>
+      <Card className="shadow-sm border-none ring-1 ring-zinc-200 dark:ring-white/10">
+        <CardHeader>
+          <StepHeader
+            step="2"
+            title="Find trains"
+            hint="Origin, destination, and journey date."
+          />
         </CardHeader>
         <CardBody className="grid gap-3">
           <OriginStationDropDown />
@@ -60,9 +62,9 @@ export default function TrainForm() {
             </Alert>
           )}
           <Button
-            variant="shadow"
-            color="primary"
-            className="font-semibold h-12"
+            color="success"
+            fullWidth
+            className="font-semibold h-12 bg-emerald-600 text-white"
             isDisabled={!isAuthorized}
             onPress={() => {
               validateAndFetchTrain();
@@ -79,15 +81,13 @@ export default function TrainForm() {
         hasTrainBeenSearchedOnce &&
         isEmpty(userTrainList) && <UserTrainListEmptyAlert />}
 
-      <Card>
-        <CardHeader className="flex-col items-start gap-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-            Step 3
-          </p>
-          <h2 className="text-lg font-semibold">Check seats</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Pick a train, then search one route at a time.
-          </p>
+      <Card className="shadow-sm border-none ring-1 ring-zinc-200 dark:ring-white/10">
+        <CardHeader>
+          <StepHeader
+            step="3"
+            title="Check seats"
+            hint="Pick a train, then search one route at a time."
+          />
         </CardHeader>
         <CardBody className="grid gap-3">
           <MannualTrainSelection />
@@ -97,8 +97,8 @@ export default function TrainForm() {
             </p>
           )}
           <Button
-            color="danger"
-            className="font-semibold h-12"
+            fullWidth
+            className="font-semibold h-12 bg-emerald-800 text-white"
             isDisabled={!isAuthorized}
             onPress={() => {
               if (userTrainName && journeyDate) {

@@ -9,7 +9,7 @@ export default function ThemeToggleButton() {
     <button
       type="button"
       onMouseUp={toggleDark}
-      className="w-fit p-1 justify-self-end text-current"
+      className="grid h-8 w-8 place-items-center rounded-full text-current hover:bg-white/10"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
       {dark ? <Sun className="w-5" /> : <Moon className="w-5" />}

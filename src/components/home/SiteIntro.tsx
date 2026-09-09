@@ -1,40 +1,32 @@
+import HowToUse from "./HowToUse";
+
 export default function SiteIntro() {
   return (
-    <header className="grid gap-3">
-      <div className="grid gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Bangladesh Railway seat matrix
-        </h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-300">
-          Official e-ticket only shows seats from your From–To. This site
-          checks the same train across stop-to-stop routes and shows where
-          seats are still open, with class and price.
+    <header className="relative overflow-hidden rounded-3xl border border-emerald-800/40 bg-gradient-to-br from-emerald-950 via-emerald-900 to-zinc-950 p-6 text-white shadow-lg">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-emerald-400/20 blur-3xl" />
+      <div className="relative grid gap-4">
+        <p className="w-fit rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-emerald-200">
+          Unofficial helper
         </p>
-        <p className="text-sm text-zinc-600 dark:text-zinc-300">
-          অফিসিয়াল সাইটে শুধু তোমার From–To-এর সিট দেখায়। এখানে একই ট্রেনের
-          মাঝের স্টেশনগুলোর মধ্যে কোথায় সিট খালি আছে সেটা টেবিলে দেখায়।
+        <div className="grid gap-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Find empty seats between stations
+          </h1>
+          <p className="text-sm text-emerald-50/85 leading-relaxed">
+            Official e-ticket only shows your From–To. This site checks the same
+            train stop-by-stop and shows class, seats, and price in a table.
+          </p>
+          <p className="text-sm text-emerald-100/70 leading-relaxed">
+            অফিসিয়াল সাইটে শুধু From–To দেখায়। এখানে একই ট্রেনের মাঝের
+            স্টেশনগুলোর মধ্যে কোথায় সিট খালি আছে সেটা টেবিলে দেখায়।
+          </p>
+        </div>
+        <p className="text-xs text-emerald-200/70">
+          Does not book tickets or ask for your password. You paste your own
+          e-ticket keys.
         </p>
+        <HowToUse />
       </div>
-
-      <ol className="grid gap-2 text-sm">
-        <li className="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-          <span className="font-semibold">1. Login keys</span>
-          {" — "}
-          Copy token, SSDK, UUDID from your railway e-ticket login. This site
-          does not create tickets or take your password.
-        </li>
-        <li className="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-          <span className="font-semibold">2. Find trains</span>
-          {" — "}
-          Pick origin, destination, and date.
-        </li>
-        <li className="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-          <span className="font-semibold">3. Find tickets</span>
-          {" — "}
-          Choose a train. Seat search is slow on purpose so the railway
-          account stays safer.
-        </li>
-      </ol>
     </header>
   );
 }

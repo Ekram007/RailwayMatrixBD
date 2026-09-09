@@ -1,5 +1,4 @@
 import LoginComponent from "@/components/home/AuthorizationComponent";
-import HowToUse from "@/components/home/HowToUse";
 import SiteIntro from "@/components/home/SiteIntro";
 import MatrixBox from "@/components/home/MatrixBox";
 import SegmentedRoute from "@/components/home/SegmentedRoute";
@@ -20,10 +19,9 @@ export default function Home() {
   const trainInformation = useTrainStore((state) => state.trainInformaton);
 
   return (
-    <main className="w-full px-4 py-8 grid gap-6">
-      <div className="w-full max-w-xl mx-auto grid gap-6">
+    <main className="relative w-full px-4 py-8 md:py-10 grid gap-6">
+      <div className="w-full max-w-2xl mx-auto grid gap-5">
         <SiteIntro />
-        <HowToUse />
         <LoginComponent />
         <TrainForm />
         {trainInformation && <TrainDetails />}
