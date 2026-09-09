@@ -6,8 +6,13 @@ export default function ThemeToggleButton() {
   const toggleDark = useThemeStore((state) => state.toggleDark);
 
   return (
-    <button onMouseUp={toggleDark} className="w-fit p-1 justify-self-end">
-       {dark ? <Sun className="w-5"/> : <Moon className="w-5 text-white"/>}
+    <button
+      type="button"
+      onMouseUp={toggleDark}
+      className="w-fit p-1 justify-self-end text-current"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {dark ? <Sun className="w-5" /> : <Moon className="w-5" />}
     </button>
   );
 }

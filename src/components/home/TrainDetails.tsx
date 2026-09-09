@@ -2,7 +2,6 @@ import { useTrainStore } from "@/store/trainStore";
 import { Button } from "@heroui/react";
 import { isEmpty } from "lodash";
 import RouteInformation from "./RouteInformation";
-import NothingToShowIfNoRouteInformation from "./NothingToShowIfNoRouteInformation";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import TrainInformation from "./TrainInformation";
 
@@ -16,35 +15,25 @@ export default function TrainDetails() {
   const setShowRouteInformation = useTrainStore(
     (state) => state.setShowRouteInformation
   );
-
   const trainInformaton = useTrainStore((state) => state.trainInformaton);
 
+  if (!trainInformaton) return null;
+
   return (
-    <div className="w-full grid">
-      {trainInformaton && <TrainInformation />}
+    <section className="grid gap-3">
+      <TrainInformation />
       <Button
-        color={!showRouteInformation ? "primary" : "default"}
-        className="w-fit p-4 justify-self-center mt-4 mb-4"
+        color={showRouteInformation ? "default" : "primary"}
+        variant="flat"
+        className="w-fit justify-self-center"
         onPress={() => setShowRouteInformation(!showRouteInformation)}
       >
-        {showRouteInformation ? <ChevronUp /> : <ChevronDown />}
+        {showRouteInformation ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+        {showRouteInformation ? "Hide stops" : "Show stops"}
       </Button>
       {showRouteInformation && !isEmpty(userTrainRouteInformationList) && (
         <RouteInformation />
       )}
-      {showRouteInformation && isEmpty(userTrainRouteInformationList) && (
-        <NothingToShowIfNoRouteInformation />
-      )}
-
-      {showRouteInformation && (
-        <Button
-          color={!showRouteInformation ? "primary" : "default"}
-          className="w-fit p-4 justify-self-center mt-4 mb-4"
-          onPress={() => setShowRouteInformation(!showRouteInformation)}
-        >
-          {showRouteInformation ? <ChevronUp /> : <ChevronDown />}
-        </Button>
-      )}
-    </div>
+    </section>
   );
 }

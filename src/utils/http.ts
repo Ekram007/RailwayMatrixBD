@@ -26,7 +26,7 @@ export const railwayAuthHeaders = (auth: {
   "x-device-key": (auth.ssdk || "").trim(),
 });
 
-const isTauriRuntime = (): boolean =>
+export const isTauriRuntime = (): boolean =>
   typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 const toBrowserUrl = (url: string): string => {

@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { useAuthorizationStore } from "@/store/AuthorizationStore";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Alert, Button, Input } from "@heroui/react";
 import { readText } from "@tauri-apps/plugin-clipboard-manager";
-import { ClipboardPaste, Trash2 } from "lucide-react";
+import { CheckCircle2, ClipboardPaste, Pencil, Trash2 } from "lucide-react";
 
 export default function AuthorizationComponent() {
   const token = useAuthorizationStore((state) => state.token);
@@ -12,6 +13,8 @@ export default function AuthorizationComponent() {
   const uudid = useAuthorizationStore((state) => state.uudid);
   const setUUDId = useAuthorizationStore((state) => state.setUUDId);
   const resetAuthData = useAuthorizationStore((state) => state.resetAuthData);
+  const isAuthorized = Boolean(token && ssdk && uudid);
+  const [isEditing, setIsEditing] = useState(!isAuthorized);
 
   const handlePaste = async (setter: (value: string) => void) => {
     try {
@@ -19,104 +22,123 @@ export default function AuthorizationComponent() {
         typeof readText === "function"
           ? await readText()
           : await navigator.clipboard.readText();
-      if (text) {
-        setter(text);
-      }
-    } catch (error) {
-      // console.error("Failed to read clipboard:", error);
+      if (text) setter(text);
+    } catch {
+      // Browser may deny clipboard access until the user grants it.
     }
   };
 
-  return (
-    <div>
-      <Card className="w-full sm:w-96">
-        <CardHeader>Fill the form</CardHeader>
-        <CardBody className="grid gap-4">
-          <Input
-            label="Token"
-            type="password"
-            value={token ?? ""}
-            onChange={(e) => setToken(e.target.value)}
-            endContent={
-              <Button
-                isIconOnly
-                size="sm"
-                variant="light"
-                onPress={() => handlePaste(setToken)}
-              >
-                <ClipboardPaste size={18} />
-              </Button>
-            }
-          />
-          <Input
-            label="SSDK"
-            type="password"
-            value={ssdk ?? ""}
-            onChange={(e) => setSSDK(e.target.value)}
-            endContent={
-              <Button
-                isIconOnly
-                size="sm"
-                variant="light"
-                onPress={() => handlePaste(setSSDK)}
-              >
-                <ClipboardPaste size={18} />
-              </Button>
-            }
-          />
-          <Input
-            label="UUDID"
-            type="password"
-            value={uudid ?? ""}
-            onChange={(e) => setUUDId(e.target.value)}
-            endContent={
-              <Button
-                isIconOnly
-                size="sm"
-                variant="light"
-                onPress={() => handlePaste(setUUDId)}
-              >
-                <ClipboardPaste size={18} />
-              </Button>
-            }
-          />
-
-          {!(token && ssdk && uudid) && (
-            <Alert color="warning" variant="bordered">
-              Token, SSDK (x-device-key), and UUDID (x-device-id) are all
-              required. Copy them from eticket.railway.gov.bd local storage.
-            </Alert>
-          )}
-
-          <div
-            style={{ marginTop: 12 }}
-            className="text-xs text-gray-500 space-y-1"
-          >
-            <div>
-              <span className="font-semibold">Token:</span>{" "}
-              {token ? "(set)" : "(not set)"}
-            </div>
-            <div>
-              <span className="font-semibold">SSDK:</span>{" "}
-              {ssdk ? "(set)" : "(not set)"}
-            </div>
-            <div>
-              <span className="font-semibold">UUDID:</span>{" "}
-              {uudid ? "(set)" : "(not set)"}
-            </div>
+  if (isAuthorized && !isEditing) {
+    return (
+      <Card>
+        <CardHeader className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
+            <CheckCircle2 size={18} />
+            <span className="font-semibold">Login details saved</span>
           </div>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="flat"
+              startContent={<Pencil size={14} />}
+              onPress={() => setIsEditing(true)}
+            >
+              Edit
+            </Button>
+            <Button
+              size="sm"
+              color="danger"
+              variant="light"
+              startContent={<Trash2 size={14} />}
+              onPress={resetAuthData}
+            >
+              Clear
+            </Button>
+          </div>
+        </CardHeader>
+      </Card>
+    );
+  }
 
+  return (
+    <Card>
+      <CardHeader className="flex-col items-start gap-1">
+        <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+          Step 1
+        </p>
+        <h2 className="text-lg font-semibold">Login details</h2>
+      </CardHeader>
+      <CardBody className="grid gap-3">
+        <Input
+          label="Token"
+          type="password"
+          value={token ?? ""}
+          onChange={(e) => setToken(e.target.value)}
+          endContent={
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              onPress={() => handlePaste(setToken)}
+            >
+              <ClipboardPaste size={18} />
+            </Button>
+          }
+        />
+        <Input
+          label="SSDK (x-device-key)"
+          type="password"
+          value={ssdk ?? ""}
+          onChange={(e) => setSSDK(e.target.value)}
+          endContent={
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              onPress={() => handlePaste(setSSDK)}
+            >
+              <ClipboardPaste size={18} />
+            </Button>
+          }
+        />
+        <Input
+          label="UUDID (x-device-id)"
+          type="password"
+          value={uudid ?? ""}
+          onChange={(e) => setUUDId(e.target.value)}
+          endContent={
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              onPress={() => handlePaste(setUUDId)}
+            >
+              <ClipboardPaste size={18} />
+            </Button>
+          }
+        />
+        {!isAuthorized && (
+          <Alert color="warning" variant="bordered">
+            Copy token, x-device-key, and x-device-id from
+            eticket.railway.gov.bd → Application → Local Storage.
+          </Alert>
+        )}
+        <div className="flex gap-2">
+          {isAuthorized && (
+            <Button variant="flat" onPress={() => setIsEditing(false)}>
+              Done
+            </Button>
+          )}
           <Button
             color="danger"
-            variant="flat"
-            className="mt-4"
-            startContent={<Trash2 size={18} />}
+            variant="light"
+            startContent={<Trash2 size={16} />}
             onPress={resetAuthData}
           >
-            Clear All Data
+            Clear
           </Button>
-        </CardBody>
-      </Card>
-    </div>
+        </div>
+      </CardBody>
+    </Card>
   );
 }

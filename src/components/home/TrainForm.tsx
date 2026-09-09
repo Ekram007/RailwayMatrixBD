@@ -1,8 +1,7 @@
-import { addToast, Alert, Button } from "@heroui/react";
+import { addToast, Alert, Button, Card, CardBody, CardHeader } from "@heroui/react";
 import OriginStationDropDown from "./OriginStationDropdown";
 import DestinationStationDropDown from "./DestinationStationDropDown";
 import DatePickerComponent from "./DatePickerComponent";
-import JourneyInfo from "./JourneyInfo";
 import { useTrainStore } from "@/store/trainStore";
 import { isEmpty } from "lodash";
 import UserTrainListComponent from "./UserTrainListComponent";
@@ -10,9 +9,6 @@ import UserTrainListEmptyAlert from "./UserTrainListEmptyAlert";
 import LoaderComponent from "./LoaderComponent";
 import { useJourneyStore } from "@/store/journeyStore";
 import MannualTrainSelection from "./MannualTrainSelection";
-import OnlyTrainSelectionError from "./OnlyTrainSelectionError";
-import clsx from "clsx";
-import ProperJourneyInformationAlert from "./ProperJourneyInformationAlert";
 import { useAuthorizationStore } from "@/store/AuthorizationStore";
 
 export default function TrainForm() {
@@ -25,148 +21,102 @@ export default function TrainForm() {
   const hasTrainBeenSearchedOnce = useTrainStore(
     (state) => state.hasTrainBeenSearchedOnce
   );
-
   const isTrainFetchingLoading = useTrainStore(
     (state) => state.isTrainFetchingLoading
   );
-
-  const setShowProperJourneyInformationAlert = useJourneyStore(
-    (state) => state.setShowProperJourneyInformationAlert
-  );
-
-  const showProperJourneyInformationAlert = useJourneyStore(
-    (state) => state.showProperJourneyInformationAlert
-  );
-
   const journeyDate = useJourneyStore((state) => state.journeyDate);
-
   const originStation = useJourneyStore((state) => state.originStation);
-
   const destinationStation = useJourneyStore(
     (state) => state.destinationStation
   );
-
   const userTrainName = useTrainStore((state) => state.userTrainName);
-
   const fetchUserTrainInformation = useTrainStore(
     (state) => state.fetchUserTrainInformation
   );
-
   const validateAndFetchTrain = useTrainStore(
     (state) => state.validateAndFetchTrain
   );
 
+  const hasSameStations =
+    Boolean(originStation && destinationStation) &&
+    originStation === destinationStation;
+
   return (
-    <div className="grid justify-items-center sm:grid-cols-2  gap-2 h-fit md:w-3/5">
-      <div className="trip-plan-form grid justify-items-center sm:w-96 sm:col-span-2 sm:grid-cols-2  gap-2 h-fit">
-        <OriginStationDropDown />
-        <DestinationStationDropDown />
-        <DatePickerComponent />
-        {isAuthorized && (
+    <div className="grid gap-4">
+      <Card>
+        <CardHeader className="flex-col items-start gap-1">
+          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+            Step 2
+          </p>
+          <h2 className="text-lg font-semibold">Find trains</h2>
+        </CardHeader>
+        <CardBody className="grid gap-3">
+          <OriginStationDropDown />
+          <DestinationStationDropDown />
+          <DatePickerComponent />
+          {hasSameStations && (
+            <Alert color="warning">
+              Origin and destination must be different.
+            </Alert>
+          )}
           <Button
             variant="shadow"
             color="primary"
-            className="p-7 font-bold w-2/3 "
+            className="font-semibold h-12"
+            isDisabled={!isAuthorized}
             onPress={() => {
               validateAndFetchTrain();
             }}
           >
-            Find Trains
+            {isAuthorized ? "Find Trains" : "Add login details first"}
           </Button>
-        )}
+        </CardBody>
+      </Card>
 
-        {!isAuthorized && (
-          <Button
-            variant="shadow"
-            color="primary"
-            className="p-7 font-bold w-2/3 "
-            disabled
-          >
-            UnAuthorized
-          </Button>
-        )}
-      </div>
+      {isTrainFetchingLoading && <LoaderComponent />}
       {!isEmpty(userTrainList) && <UserTrainListComponent />}
-
       {!isTrainFetchingLoading &&
         hasTrainBeenSearchedOnce &&
         isEmpty(userTrainList) && <UserTrainListEmptyAlert />}
 
-      {isTrainFetchingLoading && <LoaderComponent />}
-
-      {originStation &&
-        destinationStation &&
-        originStation === destinationStation && (
-          <Alert color="warning" className="sm:col-span-2 w-full sm:w-96">
-            Origin and Destination must be different!
-          </Alert>
-        )}
-
-      {showProperJourneyInformationAlert && <ProperJourneyInformationAlert />}
-
-      {(journeyDate ||
-        userTrainName ||
-        originStation ||
-        destinationStation) && <JourneyInfo />}
-
-      {userTrainName && !journeyDate && <OnlyTrainSelectionError />}
-
-      <div className="mt-4 gap-4 w-full sm:w-96 grid sm:grid-cols-2 sm:col-span-2">
-        <MannualTrainSelection />
-        <div className="sm:col-span-2">
-          <DatePickerComponent />
-        </div>
-      </div>
-
-      <div className={clsx("grid mt-4 gap-4 sm:col-span-2  w-60 sm:w-96", {})}>
-        {!userTrainName && (
-          <Alert color="success">
-            Select your train from this dropdown menu if you haven't found one
-            yet
-          </Alert>
-        )}
-
-        {
-          <div
-            className={clsx("w-full  grid  items-center content-center p-2", {
-              "sm:col-span-2 w-3/5 justify-self-center": userTrainName,
-            })}
+      <Card>
+        <CardHeader className="flex-col items-start gap-1">
+          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+            Step 3
+          </p>
+          <h2 className="text-lg font-semibold">Check seats</h2>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Pick a train, then search one route at a time.
+          </p>
+        </CardHeader>
+        <CardBody className="grid gap-3">
+          <MannualTrainSelection />
+          {userTrainName && (
+            <p className="text-sm text-green-600 dark:text-green-400">
+              Selected: {userTrainName}
+            </p>
+          )}
+          <Button
+            color="danger"
+            className="font-semibold h-12"
+            isDisabled={!isAuthorized}
+            onPress={() => {
+              if (userTrainName && journeyDate) {
+                fetchUserTrainInformation();
+                return;
+              }
+              addToast({
+                title: "Train or date missing",
+                description: "Select a train and keep the journey date set.",
+                color: "danger",
+                timeout: 3000,
+              });
+            }}
           >
-            {isAuthorized && (
-              <Button
-                className="self-center justify-self-center w-32 sm:w-52  p-7 font-bold  bg-red-500 sm:col-span-2"
-                color="primary"
-                onPress={() => {
-                  setShowProperJourneyInformationAlert(false);
-
-                  if (userTrainName && journeyDate) {
-                    fetchUserTrainInformation();
-                  } else {
-                    addToast({
-                      title: "Date or Train Name error",
-                      description: `Make sure you set both journey date and train name correctly...`,
-                      color: "danger",
-                      timeout: 3000,
-                    });
-                  }
-                }}
-              >
-                Find Tickets
-              </Button>
-            )}
-
-            {!isAuthorized && (
-              <Button
-                className="self-center justify-self-center w-32 sm:w-52  p-7 font-bold  bg-red-500 sm:col-span-2"
-                color="primary"
-                disabled
-              >
-                UnAuthorized
-              </Button>
-            )}
-          </div>
-        }
-      </div>
+            {isAuthorized ? "Find Tickets" : "Add login details first"}
+          </Button>
+        </CardBody>
+      </Card>
     </div>
   );
 }

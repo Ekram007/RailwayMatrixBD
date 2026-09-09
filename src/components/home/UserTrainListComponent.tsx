@@ -7,15 +7,14 @@ export default function UserTrainListComponent() {
   const setUserTrainName = useTrainStore((state) => state.setUserTrainName);
   const userTrainName = useTrainStore((state) => state.userTrainName);
   const extractTrainModel = useTrainStore((state) => state.extractTrainModel);
+
   return (
-    <Card className="sm:col-span-2  w-60 mt-4 sm:w-80  sm:p-4">
+    <Card>
       <CardHeader>
-        <h1 className="font-bold text-3xl w-full grid justify-items-center items-center">
-          Available Trains
-        </h1>
+        <h2 className="font-semibold">Available trains</h2>
       </CardHeader>
       <CardBody>
-        <ul className="w-full grid justify-items-center items-center">
+        <ul className="grid gap-1">
           {userTrainList.map((train, index) => (
             <li
               key={index}
@@ -24,9 +23,10 @@ export default function UserTrainListComponent() {
                 extractTrainModel(train);
               }}
               className={clsx(
-                "cursor-pointer hover:shadow-sm hover:shadow-black  p-2 rounded-md",
+                "cursor-pointer rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800",
                 {
-                  "text-green-600 font-bold": userTrainName === train,
+                  "bg-green-50 text-green-700 font-semibold dark:bg-green-950 dark:text-green-300":
+                    userTrainName === train,
                 }
               )}
             >

@@ -95,22 +95,12 @@ function App() {
     trainList,
   ]);
 
-  useEffect(() => {
-    const handleContextMenu = (event: MouseEvent) => {
-      event.preventDefault();
-    };
-    document.addEventListener("contextmenu", handleContextMenu);
-    return () => {
-      document.removeEventListener("contextmenu", handleContextMenu);
-    };
-  }, []);
-
   return (
     <div
       className={clsx(
-        "grid min-h-screen text-black dark:bg-zinc-900 dark:text-white transition-colors ",
+        "grid min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors",
         {
-          "pt-10": !isMobileOS,
+          "pt-11": !isMobileOS,
         }
       )}
     >
@@ -132,8 +122,7 @@ function App() {
               This version of the application is no longer supported. A critical
               update is available.
               <br />
-              Please update to the latest version to continue using the app.{" "}
-              {String(showWarningDialog)}
+              Please update to the latest version to continue using the app.
             </p>
 
             <Button

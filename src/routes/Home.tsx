@@ -1,4 +1,3 @@
-import DummyMatrixBox from "@/components/home/DummyMatrixBox";
 import LoginComponent from "@/components/home/AuthorizationComponent";
 import MatrixBox from "@/components/home/MatrixBox";
 import SegmentedRoute from "@/components/home/SegmentedRoute";
@@ -6,42 +5,33 @@ import TicketNotFound from "@/components/home/TicketNotFound";
 import TicketNumber from "@/components/home/TicketNumber";
 import TrainDetails from "@/components/home/TrainDetails";
 import TrainForm from "@/components/home/TrainForm";
-import UserIsReadyToFindTicket from "@/components/home/UserIsReadyToFindTicket";
-import { useJourneyStore } from "@/store/journeyStore";
 import { useMatrixStore } from "@/store/matrixStore";
 import { useTrainStore } from "@/store/trainStore";
 import { isEmpty } from "lodash";
-import { useEffect } from "react";
 
 export default function Home() {
-  let showTicketFoundBox = useMatrixStore((state) => state.showTicketFoundBox);
-  let showTicketNotFoundBox = useMatrixStore(
+  const showTicketFoundBox = useMatrixStore((state) => state.showTicketFoundBox);
+  const showTicketNotFoundBox = useMatrixStore(
     (state) => state.showTicketNotFoundBox
   );
   const routeList = useTrainStore((state) => state.routeList);
-
-  let dummyMatrixVisible = useMatrixStore((state) => state.dummyMatrixVisible);
-  let hasSearchedForTicket = useMatrixStore(
-    (state) => state.hasSearchedForTicket
-  );
-  const journeyDate = useJourneyStore((state) => state.journeyDate);
-  const userTrainName = useTrainStore((state) => state.userTrainName);
-
-  useEffect(() => {}, [hasSearchedForTicket]);
+  const trainInformation = useTrainStore((state) => state.trainInformaton);
 
   return (
-    <div className="p-4  grid justify-items-center gap-2">
+    <main className="w-full max-w-xl mx-auto px-4 py-8 grid gap-6">
+      <header>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          Search trains, then check seats slowly between stations.
+        </p>
+      </header>
+
       <LoginComponent />
       <TrainForm />
-      {<TrainDetails />}
-      {journeyDate && userTrainName && <UserIsReadyToFindTicket />}
-
+      {trainInformation && <TrainDetails />}
       {showTicketNotFoundBox && <TicketNotFound />}
-      {dummyMatrixVisible && <DummyMatrixBox />}
       {showTicketFoundBox && <TicketNumber />}
       {!isEmpty(routeList) && showTicketFoundBox && <SegmentedRoute />}
-
-      {<MatrixBox />}
-    </div>
+      <MatrixBox />
+    </main>
   );
 }
