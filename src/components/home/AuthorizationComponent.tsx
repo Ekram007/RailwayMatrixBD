@@ -34,7 +34,12 @@ export default function AuthorizationComponent() {
         <CardHeader className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
             <CheckCircle2 size={18} />
-            <span className="font-semibold">Login details saved</span>
+            <div>
+              <p className="font-semibold">Login details saved</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 font-normal">
+                Only in this browser — other visitors cannot use them
+              </p>
+            </div>
           </div>
           <div className="flex gap-2">
             <Button
@@ -117,10 +122,14 @@ export default function AuthorizationComponent() {
             </Button>
           }
         />
+        <Alert color="default" variant="bordered">
+          Saved only on this device’s browser. Opening the site on another
+          phone or computer will not show your token.
+        </Alert>
         {!isAuthorized && (
           <Alert color="warning" variant="bordered">
-            Copy token, x-device-key, and x-device-id from
-            eticket.railway.gov.bd → Application → Local Storage.
+            Need the 3 keys? Open “How to use” above. Desktop: F12 →
+            Application → Local Storage. Mobile is harder — see that guide.
           </Alert>
         )}
         <div className="flex gap-2">

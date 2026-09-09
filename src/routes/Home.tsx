@@ -1,4 +1,5 @@
 import LoginComponent from "@/components/home/AuthorizationComponent";
+import HowToUse from "@/components/home/HowToUse";
 import MatrixBox from "@/components/home/MatrixBox";
 import SegmentedRoute from "@/components/home/SegmentedRoute";
 import TicketNotFound from "@/components/home/TicketNotFound";
@@ -18,19 +19,22 @@ export default function Home() {
   const trainInformation = useTrainStore((state) => state.trainInformaton);
 
   return (
-    <main className="w-full max-w-xl mx-auto px-4 py-8 grid gap-6">
-      <header>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Search trains, then check seats slowly between stations.
-        </p>
-      </header>
+    <main className="w-full px-4 py-8 grid gap-6">
+      <div className="w-full max-w-xl mx-auto grid gap-6">
+        <header>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Search trains, then check seats slowly between stations.
+          </p>
+        </header>
 
-      <LoginComponent />
-      <TrainForm />
-      {trainInformation && <TrainDetails />}
-      {showTicketNotFoundBox && <TicketNotFound />}
-      {showTicketFoundBox && <TicketNumber />}
-      {!isEmpty(routeList) && showTicketFoundBox && <SegmentedRoute />}
+        <HowToUse />
+        <LoginComponent />
+        <TrainForm />
+        {trainInformation && <TrainDetails />}
+        {showTicketNotFoundBox && <TicketNotFound />}
+        {showTicketFoundBox && <TicketNumber />}
+        {!isEmpty(routeList) && showTicketFoundBox && <SegmentedRoute />}
+      </div>
       <MatrixBox />
     </main>
   );
