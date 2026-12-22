@@ -1,14 +1,19 @@
 const RAIL_API = "https://railspaapi.shohoz.com";
 const GITHUB_RAW = "https://raw.githubusercontent.com";
 
-export const normalizeAuthToken = (token: string): string => {
-  let value = token.trim();
+export const stripWrappingQuotes = (value: string): string => {
+  let trimmed = value.trim();
   if (
-    (value.startsWith('"') && value.endsWith('"')) ||
-    (value.startsWith("'") && value.endsWith("'"))
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
   ) {
-    value = value.slice(1, -1).trim();
+    trimmed = trimmed.slice(1, -1).trim();
   }
+  return trimmed;
+};
+
+export const normalizeAuthToken = (token: string): string => {
+  let value = stripWrappingQuotes(token);
   if (value.toLowerCase().startsWith("bearer ")) {
     value = value.slice(7).trim();
   }
@@ -22,8 +27,8 @@ export const railwayAuthHeaders = (auth: {
 }): HeadersInit => ({
   Accept: "application/json",
   Authorization: `Bearer ${normalizeAuthToken(auth.token || "")}`,
-  "x-device-id": (auth.uudid || "").trim(),
-  "x-device-key": (auth.ssdk || "").trim(),
+  "x-device-id": stripWrappingQuotes(auth.uudid || ""),
+  "x-device-key": stripWrappingQuotes(auth.ssdk || ""),
 });
 
 export const isTauriRuntime = (): boolean =>

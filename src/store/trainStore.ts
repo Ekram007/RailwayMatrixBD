@@ -109,27 +109,39 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
         if (isEmpty(trains)) {
           addToast({
             title: "No train found",
-            description: "No train is found in your route.....",
+            description: "No train is found for this route and date.",
             color: "warning",
-            timeout: 100,
+            timeout: 4000,
           });
         } else {
           addToast({
-            title: "Congrats",
-            description: "Train is available for this route",
+            title: "Trains found",
+            description: `Found ${trains.length} train(s) for this route.`,
             color: "success",
-            timeout: 100,
+            timeout: 3000,
           });
         }
 
         set({ userTrainList: trains });
       } else {
+        let serverDetail = "";
+        try {
+          const errJson = await response.json();
+          serverDetail =
+            errJson?.error?.messages?.[0] ||
+            errJson?.message ||
+            "";
+        } catch {
+          // Ignore non-JSON error responses.
+        }
         addToast({
-          title: "Request not successfull",
+          title: "Request not successful",
           description:
             response.status === 401
-              ? "401 Unauthorized. Re-copy a fresh token, x-device-key, and x-device-id from eticket.railway.gov.bd after login."
-              : `Server returned ${response.status}. Check token/SSDK/UUDID.`,
+              ? "401 Unauthorized. Re-connect with the bookmarklet or copy fresh token, ssdk, and uudid from eticket.railway.gov.bd."
+              : serverDetail
+                ? `Server returned ${response.status}: ${serverDetail}`
+                : `Server returned ${response.status}. Check token/SSDK/UUDID.`,
           color: "danger",
           timeout: 6000,
         });
@@ -139,7 +151,7 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
         title: "Request error",
         description: e.toString(),
         color: "danger",
-        timeout: 300,
+        timeout: 5000,
       });
     } finally {
       const setIsTrainFetchingLoading = get().setIsTrainFetchingLoading;
@@ -173,10 +185,10 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
 
       if (response.status === 200) {
         addToast({
-          title: "Successful response",
-          description: "Server responded successfully",
+          title: "Route loaded",
+          description: "Checking seat availability across stops...",
           color: "success",
-          timeout: 300,
+          timeout: 2500,
         });
         const routeDataObject = await response.json();
         trainStore.setTrainInformation(routeDataObject.data);
@@ -191,9 +203,9 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
       } else {
         addToast({
           title: "Request Error",
-          description: "Check if train name, date  is ok...or try again...",
+          description: `Server returned ${response.status}. Check train name and date, then try again.`,
           color: "warning",
-          timeout: 300,
+          timeout: 5000,
         });
       }
     } catch (error) {
@@ -202,7 +214,7 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
         description:
           error instanceof Error ? error.message : "Try again...",
         color: "danger",
-        timeout: 3000,
+        timeout: 5000,
       });
     }
   },
@@ -260,9 +272,12 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
       return;
     }
 
-    const isJourneyInfoValid =
-      (journeyDate && originStation && destinationStation && originStation) !==
-      destinationStation;
+    const isJourneyInfoValid = Boolean(
+      journeyDate &&
+        originStation &&
+        destinationStation &&
+        originStation !== destinationStation
+    );
     setShowProperJourneyInformationAlert(!isJourneyInfoValid);
     setIsReadyToFetchUserTrainList(isJourneyInfoValid);
 
@@ -271,7 +286,7 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
         title: "Internet Error",
         description: `Check if internet connection is ok`,
         color: "danger",
-        timeout: 3000,
+        timeout: 4000,
       });
 
       return;
@@ -284,19 +299,19 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
       setHasTrainBeenSearchedOnce(true);
 
       addToast({
-        title: "Request sent",
-        description: `Trying to fetch train list`,
+        title: "Searching trains...",
+        description: `${originStation} → ${destinationStation}`,
         color: "primary",
-        timeout: 500,
+        timeout: 2000,
       });
 
       fetchUserTrainList();
     } else {
       addToast({
         title: "Invalid Journey Info",
-        description: "Fix journey information correctly....",
+        description: "Fix journey information correctly.",
         color: "danger",
-        timeout: 800,
+        timeout: 4000,
       });
       setHasTrainBeenSearchedOnce(false);
     }
