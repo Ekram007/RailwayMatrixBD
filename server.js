@@ -56,11 +56,13 @@ const proxyRequest = async (req, res, route) => {
   const deviceId = req.headers["x-device-id"];
   const deviceKey = req.headers["x-device-key"];
   const contentType = req.headers["content-type"];
+  const userAgent = req.headers["user-agent"];
 
   if (authorization) headers.authorization = authorization;
   if (deviceId) headers["x-device-id"] = deviceId;
   if (deviceKey) headers["x-device-key"] = deviceKey;
   if (contentType) headers["content-type"] = contentType;
+  if (userAgent) headers["user-agent"] = userAgent;
   headers.accept = req.headers.accept || "application/json";
   if (route.origin) headers.origin = route.origin;
   if (route.referer) headers.referer = route.referer;

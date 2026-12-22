@@ -124,6 +124,7 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
 
         set({ userTrainList: trains });
       } else {
+        set({ hasTrainBeenSearchedOnce: false });
         let serverDetail = "";
         try {
           const errJson = await response.json();
@@ -138,7 +139,7 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
           title: "Request not successful",
           description:
             response.status === 401
-              ? "401 Unauthorized. Re-connect with the bookmarklet or copy fresh token, ssdk, and uudid from eticket.railway.gov.bd."
+              ? "401 Unauthorized. Session expired on eticket.railway.gov.bd — log in again there and re-connect."
               : serverDetail
                 ? `Server returned ${response.status}: ${serverDetail}`
                 : `Server returned ${response.status}. Check token/SSDK/UUDID.`,
@@ -147,6 +148,7 @@ export const useTrainStore = create<UserTrainStore>((set, get) => ({
         });
       }
     } catch (e: any) {
+      set({ hasTrainBeenSearchedOnce: false });
       addToast({
         title: "Request error",
         description: e.toString(),

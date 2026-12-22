@@ -100,28 +100,36 @@ export default function AuthorizationComponent() {
   );
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.location.hash) return;
-    const fromHash = parseAuthFromHash(window.location.hash);
-    if (!fromHash) return;
+    if (typeof window === "undefined") return;
 
-    setToken(fromHash.token);
-    setSSDK(fromHash.ssdk);
-    setUUDId(fromHash.uudid);
-    setIsEditing(false);
+    const importFromCurrentHash = () => {
+      if (!window.location.hash) return;
+      const fromHash = parseAuthFromHash(window.location.hash);
+      if (!fromHash) return;
 
-    window.history.replaceState(
-      null,
-      "",
-      `${window.location.pathname}${window.location.search}`
-    );
+      setToken(fromHash.token);
+      setSSDK(fromHash.ssdk);
+      setUUDId(fromHash.uudid);
+      setIsEditing(false);
 
-    addToast({
-      title: "Connected with BD Railway",
-      description:
-        "Login keys imported from your railway session. Ready to Find Trains.",
-      color: "success",
-      timeout: 4500,
-    });
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`
+      );
+
+      addToast({
+        title: "Connected with BD Railway",
+        description:
+          "Login keys imported from your railway session. Ready to Find Trains.",
+        color: "success",
+        timeout: 4500,
+      });
+    };
+
+    importFromCurrentHash();
+    window.addEventListener("hashchange", importFromCurrentHash);
+    return () => window.removeEventListener("hashchange", importFromCurrentHash);
   }, [setToken, setSSDK, setUUDId]);
 
   const handlePaste = async (setter?: (value: string) => void) => {
