@@ -100,6 +100,18 @@ const serveStatic = (req, res) => {
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url || "/", "http://localhost").pathname;
+
+    if (pathname === "/health") {
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      });
+      res.end(
+        req.method === "HEAD" ? undefined : JSON.stringify({ status: "ok" })
+      );
+      return;
+    }
+
     const proxyRoute = PROXY_ROUTES.find((route) =>
       pathname.startsWith(route.prefix)
     );
